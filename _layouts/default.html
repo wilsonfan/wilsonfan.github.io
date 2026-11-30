@@ -10,7 +10,11 @@
     (function () {
       try {
         var t = localStorage.getItem("theme");
-        if (t) document.documentElement.setAttribute("data-theme", t);
+        if (t) {
+          document.documentElement.setAttribute("data-theme", t);
+          // Meta applies before styles.css loads; without this, a dark OS paints black first.
+          document.querySelector('meta[name="color-scheme"]').content = t;
+        }
       } catch (e) {}
     })();
   </script>
