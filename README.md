@@ -60,23 +60,30 @@ Everything after the front matter is raw HTML (no Markdown conversion happens on
 - Write measurements in metric and wrap each one so the Metric/US switch can convert it: `<span class="unit" data-us="145&deg;F">63&deg;C</span>`. This covers temperatures, weights (g, kg), volumes (ml, L) and lengths (cm), including any in `meta` (escape the quotes there: `class=\"unit\" data-us=\"...\"`). Write the US text by hand: ranges convert each end (`49&ndash;60&deg;C` &rarr; `120&ndash;140&deg;F`) but differences don't add 32 (a `3&deg;C` rise is `5&deg;F`), and round to what a cook would measure (`15 g` &rarr; `&frac12; oz`). Leave tsp/Tbsp/cups unwrapped. `js/units.js` (loaded by `_layouts/recipe.html`) adds the switch only to pages with `.unit` spans, defaults to US for US time zones, and remembers the reader's choice.
 - If adapted from somewhere, close with `<p class="recipe-source">Source: <a href="..." target="_blank" rel="noopener">...</a></p>` **outside** the closing `</div>` of `.recipe-body`.
 
-### 4. Optional: line-drawing illustration
+### 4. Optional: ink-and-wash illustration
 
-Recipe pages can carry a `.recipe-art` illustration inside `.recipe-intro`, matching `images/wilson_burger.png`'s black ink line-drawing style (no color, no shading, no fill).
+Recipe and note pages can carry a `.recipe-art` illustration inside `.recipe-intro`, in an ink-and-wash style: a thin black ink line drawing with one loose, light watercolour wash in two to four warm, muted colours, on warm white paper. The homepage hero (`images/wilson_burger.png`) stays a plain line drawing.
 
-- Generate with a `gemini-2.5-flash-image` (Nano Banana) call to `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent` (key in the `x-goog-api-key` header, from `GEMINI_API_KEY`; `generationConfig.responseModalities: ["IMAGE"]`), passing a style-reference image as `inline_data` alongside the prompt. Use `images/wilson_burger.png` for recipes; for notes, an existing note image (e.g. `images/bambu-lab-nfc-cloning.png`) gives the simpler, smaller-subject look the notes share. Prompt used for the Akahu note (swap the subject):
+- Generate with a `gemini-2.5-flash-image` (Nano Banana) call to `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent` (key in the `x-goog-api-key` header, from `GEMINI_API_KEY`, created in Google Cloud project `gen-lang-client-0995287861`; `generationConfig.responseModalities: ["IMAGE"]`). Make it in two steps, each passing images as `inline_data` alongside the prompt:
+  1. Line drawing, with `images/wilson_burger.png` (recipes) or the line-art original of a note image as the style reference. The pre-wash line art is in git history (before the ink-and-wash commit). Prompt used for the Akahu note (swap the subject):
 
-  > Using the attached image as the exact style reference, draw a new illustration in the same style: minimal black ink line drawing, uniform thin outline strokes, no color, no shading, no fill, no text, white background, plenty of empty space around a small centered subject. Subject: &lt;what to draw&gt;.
+     > Using the attached image as the exact style reference, draw a new illustration in the same style: minimal black ink line drawing, uniform thin outline strokes, no color, no shading, no fill, no text, white background, plenty of empty space around a small centered subject. Subject: &lt;what to draw&gt;.
 
-  The earlier prompts weren't kept, so save new ones here. `400 API_KEY_INVALID` means the key is expired or revoked; make a new one in Google AI Studio.
-- Save as `images/<dish-name>.png` (same basename as the collection file), 1056&times;992, with a transparent background &mdash; flood the near-white pixels to alpha 0 so dark mode can invert it cleanly (white lines on the dark page background instead of a visible white box). Gemini leaves a faint grey haze around the drawing, so threshold rather than only removing pure white: with Pillow, convert to greyscale, set alpha 0 where the value is over ~235 and scale alpha by darkness below that, colour black. Check the result composited on white before committing.
-- Generate a lossless `.webp` alongside it (`cwebp -lossless -z 9 -q 80`) and serve both via `<picture>`, same pattern as the homepage hero:
+  2. Wash, passing the line drawing first and `images/johnny-lees-hainan-chicken-rice.png` second as the style reference:
+
+     > The first attached image is a line drawing to redraw. The second attached image is the exact style reference. Redraw the first image as an ink-and-wash illustration in the same style as the second: keep the first image's composition and its minimal black ink line drawing with uniform thin strokes exactly, and add a single loose, translucent watercolour wash behind the lines, in two to four warm, muted, natural colours that suit each object. Let the wash be loose and slightly outside the lines in places, with soft edges and white paper showing through. No heavy shading, no text, plain warm white paper background, plenty of empty space around the small centered subject. Keep the wash light: most of each object stays pale, like the reference.
+
+     Add a colour hint for the subject when the first try comes out wrong (it guessed brown for the ginger-scallion sauce and tomato-red for pork belly), e.g. "Colours: pale golden-yellow minced ginger with bright green scallions. No brown." If it redraws or simplifies the lines, add "do not redraw or rearrange anything; only paint colour underneath the line art".
+
+  `400 API_KEY_INVALID` means the key is expired or revoked; make a new one in that project in Google AI Studio.
+- Save as `images/<dish-name>.png` (same basename as the collection file), 1056&times;992, opaque, as Gemini returns it. Don't make the background transparent or invert it: the card behind it (`.recipe-art`, `.item-list-thumb`) is painted the paper colour `#faf8f2`, and dark mode dims the card slightly (`--art-dim`) instead of inverting, so the colours stay true.
+- Generate a lossy `.webp` alongside it (`cwebp -q 85`; lossless is about 1 MB because of the paper texture, lossy about 50 KB) and serve both via `<picture>`, same pattern as the homepage hero:
 
 ```html
 <div class="recipe-art">
   <picture>
     <source srcset="/images/<dish-name>.webp" type="image/webp">
-    <img src="/images/<dish-name>.png" alt="Line drawing of <dish>" width="1056" height="992">
+    <img src="/images/<dish-name>.png" alt="Ink-and-wash illustration of <dish>" width="1056" height="992">
   </picture>
 </div>
 ```
@@ -160,14 +167,14 @@ Every page follows system `prefers-color-scheme` by default, with a manual overr
 2. The icon button as the last item inside `<nav>`.
 3. `<script src="js/theme.js"></script>` next to the `js/email.js` tag at the bottom of `<body>`.
 
-Anything that needs to invert between themes (line-drawing illustrations so far) should use `filter: invert(var(--invert))` rather than its own `prefers-color-scheme` media query, so it respects the manual override too.
+Anything that needs to invert between themes (the homepage hero line drawing) should use `filter: invert(var(--invert))` rather than its own `prefers-color-scheme` media query, so it respects the manual override too.
 
 ## SEO
 
 - `jekyll-seo-tag` (bundled with `github-pages`) is called as `{% seo title=false %}` in `_layouts/default.html`. It writes the meta description, canonical URL, Open Graph and Twitter tags, and JSON-LD. `title=false` because the layout writes its own `<title>` (`<page title> - Wilson Fan`; the homepage is `Wilson Fan: Notes on Software and Recipes`). Don't add another `<meta name="description">`.
 - `_config.yml` sets `author` (name and url; Google recommends the url), `locale: en_NZ`, a default `image` for every page, and `seo.type: BlogPosting` for both collections, so notes and recipes get article structured data with author, `datePublished` (`date`) and `dateModified` (`last_modified_at`).
 - `jekyll-sitemap` takes `lastmod` from `last_modified_at`, falling back to `date`. Without either it uses the build time, which changes on every deploy, and Google learns to ignore it. Every collection page needs both.
-- Share images are opaque copies in `images/social/<slug>.jpg`: the transparent PNGs render black-on-black on Facebook, LinkedIn and X. After adding an illustration, make one: composite the PNG on white and save as JPEG quality 85 (Pillow: `Image.new("RGBA", im.size, "white")`, `alpha_composite`, `convert("RGB")`).
+- Share images are JPEG copies in `images/social/<slug>.jpg`. After adding an illustration, make one: the ink-and-wash PNGs are already opaque, so `sips -s format jpeg -s formatOptions 85 images/<slug>.png --out images/social/<slug>.jpg`. The hero line drawing is transparent and renders black-on-black on Facebook, LinkedIn and X, so composite it on white first (Pillow: `Image.new("RGBA", im.size, "white")`, `alpha_composite`, `convert("RGB")`).
 - Hub pages set `permalink: /notes.html` / `/recipes.html` so their canonical and sitemap URLs match the nav links; without it Jekyll gives them `/notes`. Any new top-level page needs the same.
 - `timezone: Pacific/Auckland` in `_config.yml` matters: GitHub Pages builds in UTC and silently skips pages whose `date` is in the future, so without it a note dated today (NZ) 404s until UTC catches up. Test with `TZ=UTC bundle exec jekyll build`.
 - Keep descriptions under about 155 characters; Google truncates longer ones.
