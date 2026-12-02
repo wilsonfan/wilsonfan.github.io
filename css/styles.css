@@ -44,7 +44,7 @@
   --code-border: #333333;
   --code-number: #7fb4ec;
     --invert: 1;
-    --art-bg: #181614; /* paper of the images/dark/ illustrations, which js/theme.js swaps in */
+    --art-bg: #181614; /* paper of the images/dark/ illustrations */
   }
 }
 
@@ -77,7 +77,7 @@
   --code-border: #333333;
   --code-number: #7fb4ec;
   --invert: 1;
-  --art-bg: #181614; /* paper of the images/dark/ illustrations, which js/theme.js swaps in */
+  --art-bg: #181614; /* paper of the images/dark/ illustrations */
   color-scheme: dark;
 }
 
@@ -472,6 +472,15 @@ main {
   border-radius: var(--radius);
   padding: 1.25rem;
   background: var(--art-bg); /* the illustrations' paper colour, so the image edge disappears */
+}
+
+/* Light and dark-paper illustrations (_includes/art.html): show the one matching the theme. */
+.art-dark { display: none; }
+:root[data-theme="dark"] .art-light { display: none; }
+:root[data-theme="dark"] .art-dark { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .art-light { display: none; }
+  :root:not([data-theme="light"]) .art-dark { display: inline; }
 }
 
 .recipe-art img {

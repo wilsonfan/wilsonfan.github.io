@@ -6,7 +6,8 @@
   <title>{% if page.title %}{{ page.title }} - Wilson Fan{% else %}Wilson Fan: Notes on Software and Recipes{% endif %}</title>
   {% seo title=false %}
   <meta name="color-scheme" content="light dark">
-  <script>
+  <!-- data-cfasync="false": Cloudflare Rocket Loader would otherwise defer this until after first paint, flashing the light theme. -->
+  <script data-cfasync="false">
     (function () {
       try {
         var t = localStorage.getItem("theme");

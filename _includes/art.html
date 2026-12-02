@@ -1,0 +1,17 @@
+{%- comment -%}
+Article illustration, light and dark-paper versions. CSS shows the one that
+matches the theme before first paint, so dark mode never flashes the light one.
+Both are lazy: browsers skip lazy images that are display:none, so only the
+visible version downloads. Params: slug (images/<slug>.png), alt (empty for
+decorative thumbnails).
+{%- endcomment -%}
+{%- assign base = '/images/' | append: include.slug -%}
+{%- assign dark = '/images/dark/' | append: include.slug -%}
+<picture class="art-light">
+  <source srcset="{{ base | append: '.webp' | relative_url }}" type="image/webp">
+  <img src="{{ base | append: '.png' | relative_url }}" alt="{{ include.alt }}" width="1056" height="992" loading="lazy">
+</picture>
+<picture class="art-dark">
+  <source srcset="{{ dark | append: '.webp' | relative_url }}" type="image/webp">
+  <img src="{{ dark | append: '.png' | relative_url }}" alt="{{ include.alt }}" width="1056" height="992" loading="lazy">
+</picture>

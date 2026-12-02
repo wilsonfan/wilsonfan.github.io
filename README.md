@@ -78,23 +78,20 @@ Recipe and note pages can carry a `.recipe-art` illustration inside `.recipe-int
 
   `400 API_KEY_INVALID` means the key is expired or revoked; make a new one in that project in Google AI Studio.
 - Save as `images/<dish-name>.png` (same basename as the collection file), 1056&times;992, opaque, as Gemini returns it. Don't make the background transparent or invert it: the card behind it (`.recipe-art`, `.item-list-thumb`) is painted the paper colour `#faf8f2`, so the image edge disappears.
-- Make a dark-mode twin at `images/dark/<dish-name>.png` (and `.webp`). `js/theme.js` swaps every `.recipe-art` / `.item-list-thumb` picture to the `images/dark/` path when the theme is dark, so every illustration needs one. Pass the light PNG to the same Gemini endpoint with:
+- Make a dark-mode twin at `images/dark/<dish-name>.png` (and `.webp`). `_includes/art.html` (`{% include art.html slug="<dish-name>" alt="..." %}`) outputs both pictures and CSS shows the one matching the theme, so every illustration needs one. Pass the light PNG to the same Gemini endpoint with:
 
      > Redraw the attached ink-and-wash illustration for a dark-mode website. Keep the composition, subject, position, scale and every line exactly the same; do not add, remove or rearrange anything. Change only the colours: the paper becomes a flat, uniform, very dark warm charcoal (#191714), with no texture, no vignette, no border and no frame. The ink lines become a soft warm off-white (#ece6da) instead of black, same thin uniform strokes. Keep the loose translucent watercolour washes in the same natural hues as the original, a little brighter and more luminous so they glow softly on the dark paper; pale objects stay pale and light. No text. Plenty of empty dark space around the small centered subject. Critical: the output must be the same size as the input (1056x992) with the subject at exactly the same size and position as in the input; do not zoom in or crop. The background must be almost black, close to #191714, darker than charcoal grey.
 
   Gemini ignores the exact colour (it returns grey paper, `#28`&ndash;`#47`, often with a vignette), so flatten the paper to exactly `#181614`, the dark card colour (`--art-bg`): every pixel up to 14 luminance levels above the edge band's 98th percentile becomes `#181614`, fading back to the original over the next 26 levels, and a 6px frame is forced to `#181614` because Gemini leaves a lighter strip at some edges. Then `cwebp -q 85`.
-- Generate a lossy `.webp` alongside it (`cwebp -q 85`; lossless is about 1 MB because of the paper texture, lossy about 50 KB) and serve both via `<picture>`, same pattern as the homepage hero:
+- Generate a lossy `.webp` alongside it (`cwebp -q 85`; lossless is about 1 MB because of the paper texture, lossy about 50 KB) and place it with the include, which writes the `<picture>` for both the light and dark versions:
 
 ```html
 <div class="recipe-art">
-  <picture>
-    <source srcset="/images/<dish-name>.webp" type="image/webp">
-    <img src="/images/<dish-name>.png" alt="Ink-and-wash illustration of <dish>" width="1056" height="992">
-  </picture>
+  {% include art.html slug="<dish-name>" alt="Ink-and-wash illustration of <dish>" %}
 </div>
 ```
 
-Every recipe currently has one, and the `recipes.html`/`notes.html` hub loops assume `images/<slug>.png`/`.webp` exist. If a future recipe skips the illustration, add an `{% if %}` around the hub-row `<picture>` (falling back to an empty `<div class="item-list-thumb"></div>`) rather than forcing a mediocre image. Notes already do this: leave out `thumb_alt` and both `notes.html` and the `note` layout skip the image (the intro then renders as a plain paragraph).
+Every recipe currently has one, and the `recipes.html`/`notes.html` hub loops assume `images/<slug>.png`/`.webp` exist. If a future recipe skips the illustration, add an `{% if %}` around the hub-row `{% include art.html %}` (falling back to an empty `<div class="item-list-thumb"></div>`) rather than forcing a mediocre image. Notes already do this: leave out `thumb_alt` and both `notes.html` and the `note` layout skip the image (the intro then renders as a plain paragraph).
 
 ### 5. Reference / working-notes pages
 

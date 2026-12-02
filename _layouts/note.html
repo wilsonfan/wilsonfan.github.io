@@ -12,10 +12,7 @@ layout: default
     {% if page.thumb_alt %}
     <div class="recipe-intro">
       <div class="recipe-art">
-        <picture>
-          <source srcset="{{ '/images/' | append: slug | append: '.webp' | relative_url }}" type="image/webp">
-          <img src="{{ '/images/' | append: slug | append: '.png' | relative_url }}" alt="{{ page.thumb_alt }}" width="1056" height="992">
-        </picture>
+        {% include art.html slug=slug alt=page.thumb_alt %}
       </div>
       <p>{{ page.intro }}</p>
     </div>
