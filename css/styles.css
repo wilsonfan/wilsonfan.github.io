@@ -506,6 +506,9 @@ main {
   overflow: hidden;
 }
 
+/* Pages with a lede instead of a meta line (the sous vide reference). */
+.section-lede + .unit-toggle { margin-top: -0.75rem; }
+
 .unit-toggle button {
   padding: 0.3rem 0.85rem;
   font: inherit;
@@ -800,21 +803,6 @@ nav.toc li { margin: 0; }
 }
 
 .ref-section:first-of-type h2 { margin-top: 0; }
-
-.jump-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  font-size: 0.9rem;
-}
-
-.jump-nav a {
-  color: var(--text-muted);
-  text-decoration: none;
-  line-height: 1.75;
-}
-
-.jump-nav a:hover { color: var(--accent); }
 
 .table-wrap { overflow-x: auto; }
 

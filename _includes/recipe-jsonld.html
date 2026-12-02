@@ -24,7 +24,11 @@ entity a recipe starts using to the replace chain below.
   "name": {{ page.title | replace: "&mdash;", "—" | replace: "&amp;", "&" | jsonify }},
   "description": {{ page.description | jsonify }},
   "image": [{{ image | jsonify }}],
+  {%- if page.recipe_author %}
+  "author": {"@type": "Person", "name": {{ page.recipe_author | jsonify }}},
+  {%- else %}
   "author": {"@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.author.url | jsonify }}},
+  {%- endif %}
   "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
   "dateModified": {{ page.last_modified_at | date: "%Y-%m-%d" | jsonify }},
   {%- if page.prep_time %}"prepTime": {{ page.prep_time | jsonify }},{% endif %}

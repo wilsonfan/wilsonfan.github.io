@@ -7,7 +7,7 @@ thumb_alt: "Ink-and-wash illustration of a bank building with arrows syncing to 
 hub_blurb: "Create an Akahu developer account, generate keys, connect ASB (or another NZ bank), and sync transactions without duplicates."
 intro: "NZ banks don't give you a simple personal API. Akahu does the bank connection for you and exposes one consistent REST API across accounts. I used it to feed ASB transactions into a budgeting app, and this is the setup plus the parts that tripped me up. Everything below is a placeholder: never paste real keys, account numbers or balances into a script, a repo or a chat."
 date: 2026-11-27
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-02
 image: /images/social/syncing-nz-bank-accounts-with-akahu.jpg
 ---
   <h2>What you need</h2>
@@ -109,7 +109,7 @@ image: /images/social/syncing-nz-bank-accounts-with-akahu.jpg
     </li>
     <li>Copy both somewhere private straight away, such as a password manager. If you regenerate a token the old one stops working and calls with it return <code>401 Unauthorized</code>.</li>
   </ol>
-  <p class="recipe-note">I wrote the steps above from Akahu's personal-apps documentation and my own setup. The exact button labels on the Developers page may differ, so follow what the page shows. Personal apps cannot use Akahu's OAuth flow; the two tokens are all you get.</p>
+  <p class="recipe-note">Button labels on the Developers page may differ from these steps, so follow what the page shows. Personal apps cannot use Akahu's OAuth flow; the two tokens are all you get.</p>
 
   <h3>Keep the tokens out of everything</h3>
   <ul>
@@ -142,7 +142,7 @@ curl -s https://api.akahu.io/v1/accounts \
 
   <h2>Gotchas I hit</h2>
   <ul>
-    <li><strong>403 Forbidden on every call.</strong> Akahu lets you restrict the app to IPv4 ranges on the Developers page (by default any IP is allowed). I had set an allow list and then ran the script from a different network, so every endpoint returned 403. Find your current address with <code>curl -4 https://api.ipify.org</code> and add it as <code>&lt;ip&gt;/32</code>. The docs don't tie 403 to the allow list, so this is what I observed, not something I can quote.</li>
+    <li><strong>403 Forbidden on every call.</strong> Akahu lets you restrict the app to IPv4 ranges on the Developers page (by default any IP is allowed). I had set an allow list and then ran the script from a different network, so every endpoint returned 403. Find your current address with <code>curl -4 https://api.ipify.org</code> and add it as <code>&lt;ip&gt;/32</code>. Akahu's docs don't link 403 to the allow list; this comes from my own testing.</li>
     <li><strong>Dates are a day early.</strong> Akahu stores a transaction's date as the UTC timestamp of NZ midnight, so the first 10 characters of the string are the previous day. Convert to <code>Pacific/Auckland</code> before taking the date.</li>
     <li><strong>No time of day.</strong> Every transaction lands at NZ midnight, so you cannot tell lunch from dinner. The raw data does carry a merchant name and a category you can use instead.</li>
     <li><strong>Settled transactions only.</strong> <code>GET /transactions</code> returns settled items. Pending ones are on a separate <code>/transactions/pending</code> endpoint.</li>

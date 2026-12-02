@@ -1,13 +1,13 @@
 ---
 title: "Custom Firmware for the Snapmaker U1"
-description: "Notes on the Snapmaker U1 extended firmware, plus setting up Bambu RFID filament tag reading."
+description: "What the community extended Klipper firmware for the Snapmaker U1 adds, and how to set up Bambu RFID filament tag reading with the tag key."
 lede: "A community-built extended firmware for the Snapmaker U1, plus how to wire up RFID filament detection for Bambu-tagged spools."
 order: 2
 thumb_alt: "Ink-and-wash illustration of a desktop 3D printer with a filament spool and an RFID tag chip"
 hub_blurb: "Extended Klipper firmware features, plus setting up Bambu RFID filament tag reading."
-intro: "The Snapmaker U1 has a <a href=\"https://snapmakeru1-extended-firmware.pages.dev/\" target=\"_blank\" rel=\"noopener\">custom extended firmware</a> built on Klipper, with a much deeper feature set than stock. Builds live on the project's <a href=\"https://github.com/paxx12/SnapmakerU1/releases\" target=\"_blank\" rel=\"noopener\">GitHub releases page</a> along with an installation guide &mdash; flashing it voids the stock warranty, so read the release notes first."
+intro: "The Snapmaker U1 has a <a href=\"https://snapmakeru1-extended-firmware.pages.dev/\" target=\"_blank\" rel=\"noopener\">custom extended firmware</a> built on Klipper, with far more features than stock. Builds live on the project's <a href=\"https://github.com/paxx12/SnapmakerU1/releases\" target=\"_blank\" rel=\"noopener\">GitHub releases page</a> along with an installation guide. Flashing it voids the stock warranty, so read the release notes first."
 date: 2026-08-30
-last_modified_at: 2026-08-30
+last_modified_at: 2026-12-02
 image: /images/social/custom-firmware-snapmaker-u1.jpg
 related: [bambu-lab-nfc-cloning]
 ---
@@ -30,4 +30,4 @@ related: [bambu-lab-nfc-cloning]
   <pre class="prompt-block" tabindex="0" data-lang="Config"><code class="language-ini">[bambu_lab_tag_processor]
   # Bambu Lab tagged filament detection key (32 hex characters)
   key = xxxxxxx</code></pre>
-  <p>The key isn't published by Bambu &mdash; it's been reverse-engineered and shared online, e.g. in <a href="https://gist.github.com/suchmememanyskill/17ef26a255b05e1ec257150ebf36cff4" target="_blank" rel="noopener">this gist</a>.</p>
+  <p>Bambu doesn't publish the key, but it has been reverse-engineered and shared online, for example in <a href="https://gist.github.com/suchmememanyskill/17ef26a255b05e1ec257150ebf36cff4" target="_blank" rel="noopener">this gist</a>.</p>

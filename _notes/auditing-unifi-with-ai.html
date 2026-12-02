@@ -7,7 +7,7 @@ thumb_alt: "Ink-and-wash illustration of a wireless access point being inspected
 hub_blurb: "A copy-paste prompt for pointing an AI agent at a UniFi controller's API and getting a prioritized network audit back."
 intro: "UniFi's controller exposes a proper API, and Ubiquiti publishes an onboarding doc written specifically for AI agents. Between the two, you can hand an agent read access and a task instead of clicking through every settings tab yourself. The prompt below is the one I use to get a security/performance/topology pass on a site."
 date: 2026-08-30
-last_modified_at: 2026-08-30
+last_modified_at: 2026-12-02
 image: /images/social/auditing-unifi-with-ai.jpg
 ---
   <h2>Getting an API key</h2>
@@ -40,6 +40,6 @@ Structure your response into:
   <h2>Notes on adapting it</h2>
   <ul>
     <li>Swap <code>192.168.1.1</code> for your controller's actual address, and the <code>v10.4.57</code> in the getting-started doc URL for whatever version you're running.</li>
-    <li>A read-only API key is enough for the audit itself &mdash; only widen scope if you also want the agent to apply fixes.</li>
-    <li>The linked getting-started doc is what teaches the agent the actual endpoint shapes, so don't skip having it fetch that first.</li>
+    <li>A read-only API key is enough for the audit itself. Only widen its scope if you also want the agent to apply fixes.</li>
+    <li>The linked getting-started doc teaches the agent the endpoint shapes, so make sure it fetches that first.</li>
   </ul>

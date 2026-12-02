@@ -50,6 +50,6 @@
   try { saved = localStorage.getItem("units"); } catch (e) {}
   apply(saved === "us" || saved === "metric" ? saved : looksUS() ? "us" : "metric");
 
-  var anchor = document.querySelector(".recipe-meta") || document.querySelector("h1");
+  var anchor = document.querySelector(".recipe-meta") || document.querySelector(".section-lede") || document.querySelector("h1");
   anchor.insertAdjacentElement("afterend", group);
 })();
