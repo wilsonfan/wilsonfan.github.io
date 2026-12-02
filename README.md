@@ -54,9 +54,10 @@ image: /images/social/<dish-name>.jpg
 
 Everything after the front matter is raw HTML (no Markdown conversion happens on `.html` files), wrapped in `<div class="recipe-body">...</div>`:
 
-- `<div class="recipe-intro">` pairs the illustration with `<h2>Ingredients</h2>` + `<ul>`. Multiple components (sauce, garnish, etc.) get a `<p><strong>Component name</strong></p>` before their own `<ul>`.
+- `<div class="recipe-intro">` pairs the illustration with `<h2>Ingredients</h2>` + `<ul>`. Multiple components (sauce, garnish, etc.) get a `<p><strong>Component name</strong></p>` before their own `<ul>`; for a long recipe, group by component in step order so the list can be scanned quickly. A sourcing tip about one component can follow its list as `<p class="ingredient-note">`.
 - `<h2>Steps</h2>` (or a more specific heading like `<h2>Poach the pears</h2>` if the recipe has multiple stages) + `<ol>`.
 - Optional `<p class="recipe-note">...</p>` for a callout worth highlighting (a tip, a warning, a substitution).
+- Write measurements in metric and wrap each one so the Metric/US switch can convert it: `<span class="unit" data-us="145&deg;F">63&deg;C</span>`. This covers temperatures, weights (g, kg), volumes (ml, L) and lengths (cm), including any in `meta` (escape the quotes there: `class=\"unit\" data-us=\"...\"`). Write the US text by hand: ranges convert each end (`49&ndash;60&deg;C` &rarr; `120&ndash;140&deg;F`) but differences don't add 32 (a `3&deg;C` rise is `5&deg;F`), and round to what a cook would measure (`15 g` &rarr; `&frac12; oz`). Leave tsp/Tbsp/cups unwrapped. `js/units.js` (loaded by `_layouts/recipe.html`) adds the switch only to pages with `.unit` spans, defaults to US for US time zones, and remembers the reader's choice.
 - If adapted from somewhere, close with `<p class="recipe-source">Source: <a href="..." target="_blank" rel="noopener">...</a></p>` **outside** the closing `</div>` of `.recipe-body`.
 
 ### 4. Optional: line-drawing illustration
