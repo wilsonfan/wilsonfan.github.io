@@ -27,7 +27,7 @@
   --code-number: #1f5fa8;
   --radius: 12px;
   --invert: 0;
-  --art-dim: 1;
+  --art-bg: #faf8f2;
   --font-display: "Fraunces", Georgia, serif;
 }
 
@@ -44,7 +44,7 @@
   --code-border: #333333;
   --code-number: #7fb4ec;
     --invert: 1;
-    --art-dim: 0.88;
+    --art-bg: #181614; /* paper of the images/dark/ illustrations, which js/theme.js swaps in */
   }
 }
 
@@ -61,7 +61,7 @@
   --code-border: #e2ddd7;
   --code-number: #1f5fa8;
   --invert: 0;
-  --art-dim: 1;
+  --art-bg: #faf8f2;
   color-scheme: light;
 }
 
@@ -77,7 +77,7 @@
   --code-border: #333333;
   --code-number: #7fb4ec;
   --invert: 1;
-  --art-dim: 0.88;
+  --art-bg: #181614; /* paper of the images/dark/ illustrations, which js/theme.js swaps in */
   color-scheme: dark;
 }
 
@@ -413,8 +413,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.75rem;
-  background: #faf8f2; /* the illustrations' paper colour, so the image edge disappears */
-  filter: brightness(var(--art-dim));
+  background: var(--art-bg); /* the illustrations' paper colour, so the image edge disappears */
   transition: border-color 0.2s ease;
 }
 
@@ -472,8 +471,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem;
-  background: #faf8f2; /* the illustrations' paper colour, so the image edge disappears */
-  filter: brightness(var(--art-dim));
+  background: var(--art-bg); /* the illustrations' paper colour, so the image edge disappears */
 }
 
 .recipe-art img {
