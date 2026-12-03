@@ -52,4 +52,5 @@ exclude:
   - Gemfile.lock
   - vendor
   - serve.sh
+  - tools
   - gemini_key_do_not_commit.txt

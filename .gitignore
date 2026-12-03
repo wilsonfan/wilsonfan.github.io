@@ -6,3 +6,6 @@ _site/
 vendor/
 gemini_key_do_not_commit.txt
 
+
+# Gemini output before tools/flatten.js
+images/dark/*.raw.png
