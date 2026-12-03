@@ -1,3 +1,14 @@
+// Escape closes the homepage footnote tooltip (WCAG 1.4.13); it reopens on the next hover or focus.
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".tooltip").forEach(function (t) { t.classList.add("is-dismissed"); });
+});
+document.querySelectorAll(".tooltip").forEach(function (t) {
+  ["mouseleave", "blur"].forEach(function (ev) {
+    t.addEventListener(ev, function () { t.classList.remove("is-dismissed"); });
+  });
+});
+
 // Theme toggle. The anti-flash snippet inlined in each page's <head> already
 // applies a saved theme before first paint; this just wires up the button.
 (function () {

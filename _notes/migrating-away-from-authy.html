@@ -13,19 +13,19 @@ image: /images/social/migrating-away-from-authy.jpg
   <h2>Android options</h2>
   <p>If you've already got a rooted phone (or don't mind rooting an emulator), this avoids mitmproxy entirely:</p>
   <ul>
-    <li><a href="https://gist.github.com/ngocdangrby/e9a515956207c94122615ad7d56126d8" target="_blank" rel="noopener">Bypassing Authy's device integrity checks</a> on a rooted phone with Magisk modules (PlayIntegrityFix, TrickyStore, Integrity Box) to pass Play Integrity, log into Authy, then pull the codes out with an app like Aegis.</li>
-    <li><a href="https://platinmods.com/threads/how-to-root-avd-android-virtual-device-with-magisk.206113/" target="_blank" rel="noopener">Rooting an Android Virtual Device with Magisk</a>, using the rootAVD script, if you'd rather root an emulator than a real phone.</li>
-    <li><a href="https://medium.com/@ahmadshamius2/interacting-with-android-root-privileges-rooted-avd-662f0ef4907a" target="_blank" rel="noopener">Interacting with a rooted AVD</a> once you've got root, to get at Authy's data.</li>
-    <li><a href="https://adarshhegde.com/blog/ditching-twilio-authy-totp-export/" target="_blank" rel="noopener">Ditching Twilio Authy: a TOTP export walkthrough</a> once root is sorted.</li>
+    <li><a href="https://gist.github.com/ngocdangrby/e9a515956207c94122615ad7d56126d8" target="_blank" rel="noopener">Bypassing Authy's device integrity checks<span class="visually-hidden"> (opens in new tab)</span></a> on a rooted phone with Magisk modules (PlayIntegrityFix, TrickyStore, Integrity Box) to pass Play Integrity, log into Authy, then pull the codes out with an app like Aegis.</li>
+    <li><a href="https://platinmods.com/threads/how-to-root-avd-android-virtual-device-with-magisk.206113/" target="_blank" rel="noopener">Rooting an Android Virtual Device with Magisk<span class="visually-hidden"> (opens in new tab)</span></a>, using the rootAVD script, if you'd rather root an emulator than a real phone.</li>
+    <li><a href="https://medium.com/@ahmadshamius2/interacting-with-android-root-privileges-rooted-avd-662f0ef4907a" target="_blank" rel="noopener">Interacting with a rooted AVD<span class="visually-hidden"> (opens in new tab)</span></a> once you've got root, to get at Authy's data.</li>
+    <li><a href="https://adarshhegde.com/blog/ditching-twilio-authy-totp-export/" target="_blank" rel="noopener">Ditching Twilio Authy: a TOTP export walkthrough<span class="visually-hidden"> (opens in new tab)</span></a> once root is sorted.</li>
   </ul>
-  <p class="recipe-note">Whichever Android route you take, <a href="https://getaegis.app/" target="_blank" rel="noopener">Aegis</a> is a good app to land the codes in: it's open source and works offline, and it has its own encrypted import/export, so you won't be stuck again.</p>
+  <p class="recipe-note">Whichever Android route you take, <a href="https://getaegis.app/" target="_blank" rel="noopener">Aegis<span class="visually-hidden"> (opens in new tab)</span></a> is a good app to land the codes in: it's open source and works offline, and it has its own encrypted import/export, so you won't be stuck again.</p>
 
   <h2>The easier path: iOS + mitmproxy</h2>
   <p>Run mitmproxy on a Mac, log into Authy on an iPad through it, and read the encrypted token seed straight out of the proxied API request. Background reading:</p>
   <ul>
-    <li><a href="https://www.trickster.dev/post/setting-up-mitmproxy-with-ios17.1/" target="_blank" rel="noopener">Setting up mitmproxy with iOS 17.1</a>: configuring the Wi-Fi proxy and installing the mitmproxy cert so HTTPS traffic can be read.</li>
-    <li><a href="https://gist.github.com/AlexTech01/c26eb2717bfb25f38efd1b4fa235a80f" target="_blank" rel="noopener">Running Authy on Apple Silicon</a>: a workaround for after Twilio blocked new iPad installs and killed the Mac desktop app, if you need Authy itself running on the Mac rather than just an iPad.</li>
-    <li><a href="https://blog.freedomtechhq.com/how-to-export-your-authy-tokens-cdba64103b1e" target="_blank" rel="noopener">How to export your Authy tokens</a>: the source for the <code>decrypt.py</code> script used below.</li>
+    <li><a href="https://www.trickster.dev/post/setting-up-mitmproxy-with-ios17.1/" target="_blank" rel="noopener">Setting up mitmproxy with iOS 17.1<span class="visually-hidden"> (opens in new tab)</span></a>: configuring the Wi-Fi proxy and installing the mitmproxy cert so HTTPS traffic can be read.</li>
+    <li><a href="https://gist.github.com/AlexTech01/c26eb2717bfb25f38efd1b4fa235a80f" target="_blank" rel="noopener">Running Authy on Apple Silicon<span class="visually-hidden"> (opens in new tab)</span></a>: a workaround for after Twilio blocked new iPad installs and killed the Mac desktop app, if you need Authy itself running on the Mac rather than just an iPad.</li>
+    <li><a href="https://blog.freedomtechhq.com/how-to-export-your-authy-tokens-cdba64103b1e" target="_blank" rel="noopener">How to export your Authy tokens<span class="visually-hidden"> (opens in new tab)</span></a>: the source for the <code>decrypt.py</code> script used below.</li>
   </ul>
 
   <h2>Steps</h2>

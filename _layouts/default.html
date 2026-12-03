@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="nav">
     <a href="{{ '/' | relative_url }}" class="wordmark">Wilson Fan</a>
@@ -37,7 +38,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     {{ content }}
   </main>
 
