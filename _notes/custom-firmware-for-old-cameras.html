@@ -1,57 +1,56 @@
 ---
 title: "New Life for a Sony NEX-6 and Canon 6D"
-description: "Film looks and unlocked settings for two 2012 cameras: Recipe Lab and OpenMemories Tweak on the Sony NEX-6, and The Ritual film firmware on the Canon 6D."
-lede: "Community apps and firmware that add film looks and unlock settings on two cameras that are over a decade old."
+description: "Film looks for two 2012 cameras: Recipe Lab film recipes on the Sony NEX-6 and The Ritual in-camera film on the Canon 6D, and how to install each."
+lede: "Community apps and firmware that add film looks to two cameras that are over a decade old."
 order: 7
 thumb_alt: "Ink-and-wash illustration of a small mirrorless camera and a larger DSLR side by side, with an SD card in front"
-hub_blurb: "Recipe Lab and OpenMemories Tweak on the NEX-6, The Ritual on the 6D: what each adds and how to install it."
+hub_blurb: "Recipe Lab on the NEX-6, The Ritual on the 6D: film looks for two 2012 cameras, and how to install them."
 intro: "The Sony NEX-6 and Canon 6D both came out in 2012, and both still take great photos. What they lack is the colour and software polish of newer bodies. On the Sony, <a href=\"https://github.com/ma1co/Sony-PMCA-RE\" target=\"_blank\" rel=\"noopener\">Sony-PMCA-RE<span class=\"visually-hidden\"> (opens in new tab)</span></a> installs community camera apps. On the Canon, <a href=\"https://latentstudios.art/firmware/\" target=\"_blank\" rel=\"noopener\">The Ritual<span class=\"visually-hidden\"> (opens in new tab)</span></a> develops each photo on a film stock in the camera. Neither replaces the stock firmware, and neither is supported by Sony or Canon, so you install them at your own risk."
 date: 2026-12-08
 last_modified_at: 2026-12-08
 image: /images/social/custom-firmware-for-old-cameras.jpg
 related: [custom-firmware-snapmaker-u1]
-published: false
 ---
-  <!-- TODO before publishing: remove `published: false` and fill in the TODOs below. -->
 
   <h2>Sony NEX-6</h2>
   <p>The NEX-6 was one of the first cameras with Sony's PlayMemories Camera Apps, a small Android-based app platform. Sony closed the app store on 31 August 2025. Apps already on a camera keep working, but nothing new can be downloaded from Sony. Sony-PMCA-RE installs apps over USB instead, the same way the store did.</p>
 
   <h3>Get the installer</h3>
+  <p>I did this on a Mac with <code>pmca-console</code>, the command-line version, run from source. Windows users can download a ready-made <code>pmca-gui.exe</code> from the <a href="https://github.com/ma1co/Sony-PMCA-RE/releases/latest" target="_blank" rel="noopener">Sony-PMCA-RE releases page<span class="visually-hidden"> (opens in new tab)</span></a> and skip the Mac-specific parts below.</p>
   <ol>
     <li>Update the camera to Sony's latest firmware. App support on the NEX-6 needs firmware 1.02 or later.</li>
-    <li>Download <code>pmca-gui</code> from the <a href="https://github.com/ma1co/Sony-PMCA-RE/releases/latest" target="_blank" rel="noopener">Sony-PMCA-RE releases page<span class="visually-hidden"> (opens in new tab)</span></a>. On macOS, install Sony's Camera Driver as well, and close Photos, Dropbox and Google Drive so they don't grab the camera first.</li>
-    <li>Charge the battery and put a card in. In the camera's Setup menu, set <em>USB Connection</em> to <strong>Mass Storage</strong>, then plug the camera into the computer. The screen should say <em>USB Mode</em>.</li>
+    <li>Get the source and install its dependencies in a virtual environment:
+      <pre class="prompt-block" tabindex="0" data-lang="Shell"><code class="language-bash">git clone https://github.com/ma1co/Sony-PMCA-RE.git
+cd Sony-PMCA-RE
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt</code></pre>
+    </li>
+    <li>Charge the battery and put a card in. In the camera's Setup menu, set <em>USB Connection</em> to <strong>MTP</strong>, then plug the camera into the Mac. (Recipe Lab's guide says Mass Storage; MTP is what worked for me, and Mass Storage on a Mac also needs Sony's Camera Driver.)</li>
   </ol>
-  <!-- TODO: Mac or Windows, and pmca-gui or pmca-console? -->
+
+  <h3>The macOS catch: ptpcamerad</h3>
+  <p>My first install attempts failed with a USB error from <code>detach_kernel_driver</code>. macOS runs a background service, <code>ptpcamerad</code>, that grabs any camera you plug in so Photos and Image Capture can see it, and it won't let go for <code>pmca-console</code>. The fix is to pause it, run the install as root, then resume it:</p>
+  <pre class="prompt-block" tabindex="0" data-lang="Shell"><code class="language-bash">sudo killall -STOP ptpcamerad
+sudo .venv/bin/python pmca-console.py install -f RecipeLab.apk
+sudo killall -CONT ptpcamerad</code></pre>
+  <p>Swap <code>RecipeLab.apk</code> for whichever app you're installing. Don't skip the last line. <code>-STOP</code> freezes the service instead of killing it, so until you send <code>-CONT</code> (or restart the Mac), Photos and Image Capture won't see any camera.</p>
 
   <h3>Recipe Lab: film looks</h3>
   <p><a href="https://github.com/voxivoid/recipe-lab-sony-pmca" target="_blank" rel="noopener">Recipe Lab<span class="visually-hidden"> (opens in new tab)</span></a> adds 76 colour recipes: Fuji film simulations, Kodak Portra and Tri-X, CineStill, Ricoh GR and Leica looks, and more. Pick one in the app and the camera keeps shooting that way in every mode, photo and video, with the app closed. The NEX-6 is on its list of confirmed cameras.</p>
   <p>The recipes are approximations. The camera can't store tone curves, so each one is built from settings the camera can keep: Creative Style, saturation, contrast, sharpness, white balance and a hidden colour setting. Expect something close to a look, not a copy of another brand's colour.</p>
   <ol>
     <li>Download <a href="https://github.com/voxivoid/recipe-lab-sony-pmca/releases/latest/download/RecipeLab.apk" target="_blank" rel="noopener"><code>RecipeLab.apk</code><span class="visually-hidden"> (opens in new tab)</span></a>. That link always serves the newest release.</li>
-    <li>In <code>pmca-gui</code>, choose <strong>Install app from file</strong> and pick the APK. From a terminal: <code>python pmca-console.py install -f RecipeLab.apk</code>.</li>
+    <li>Put the APK in the Sony-PMCA-RE folder and run the three commands above. In <code>pmca-gui</code> on Windows, choose <strong>Install app from file</strong> and pick the APK instead.</li>
     <li>The camera flickers and switches modes on its own; don't touch it. Wait for the computer to print <code>Task completed successfully</code>, which takes about a minute. The camera often stays on a screen that looks stuck. Go by the computer.</li>
     <li>Unplug, then turn the camera off and on. The app is under <em>MENU → Application → Application List → Recipe Lab</em>.</li>
   </ol>
   <p>In the app, turn the wheel to change recipe, press the centre button to keep it, and press MENU to leave. To go back to stock colour, pick <em>Factory</em> in the app. Do that before you remove the app: removing it leaves the last look in place.</p>
-  <!-- TODO: which recipes do you shoot with? A sample photo or two would help here. -->
-
-  <h3>OpenMemories Tweak: unlocked settings</h3>
-  <p><a href="https://github.com/ma1co/OpenMemories-Tweak" target="_blank" rel="noopener">OpenMemories: Tweak<span class="visually-hidden"> (opens in new tab)</span></a> unlocks settings Sony locked away:</p>
-  <ul>
-    <li><strong>No 30-minute limit:</strong> video recording runs until the card or battery gives out.</li>
-    <li><strong>Region:</strong> unlocks all 30+ menu languages and the PAL/NTSC selector, or turns off the NTSC nag screen at startup.</li>
-    <li><strong>Developer:</strong> joins the camera to your Wi-Fi and starts telnet (a root shell on port 23) and adb servers.</li>
-  </ul>
-  <p>Install it from <code>pmca-gui</code>'s <em>Install app</em> tab: pick <em>OpenMemories: Tweak</em> from the list and click <em>Install selected app</em>. It shows up in the Application List next to Recipe Lab. If a setting won't change, the settings file may be locked: Tweak's <em>Protection</em> tab unlocks it. Turn protection back on when you're done.</p>
-  <!-- TODO: which Tweak settings do you actually use? -->
+  <p>My two favourites are <strong>Classic Chrome</strong> and <strong>Reala Ace</strong>, the same two I reach for on the X100VI. Classic Chrome has muted colour and deeper shadows, which suits street and everyday shots. Reala Ace is Fuji's newer, true-to-life look, with natural colour and a little extra contrast, which I use when I want the scene as it was.</p>
 
   <h2>Canon 6D</h2>
   <h3>The Ritual: in-camera film</h3>
-  <p>The Ritual, from Latent Studios, turns the 6D into a film camera. You load a film stock, shoot, and each photo is developed on that film in the camera, with 28 stocks to choose from. Canon's own CR2 raw file is always saved too, so nothing is lost. It's pay-what-you-want, from free upwards.</p>
+  <p>The Ritual, from Latent Studios, turns the 6D into a film camera. You load a film stock, shoot, and each photo is developed on that film in the camera, with 28 stocks to choose from. Canon's own CR2 raw file is always saved too, so nothing is lost.</p>
   <p>It runs from the card. The Ritual card boots The Ritual; any other card, or the same card formatted in the camera, boots a normal Canon 6D.</p>
-  <!-- TODO: did you pay, and how much? Which films do you use? -->
 
   <h3>Before you start</h3>
   <ul>
@@ -59,7 +58,7 @@ published: false
     <li>A full battery and an SD card of 64 GB or more.</li>
     <li>The Ritual card app from the <a href="https://latentstudios.art/firmware/download" target="_blank" rel="noopener">Latent Studios download page<span class="visually-hidden"> (opens in new tab)</span></a> (Mac or Windows), plus any 6D film files (<code>&lt;film&gt; · 6D.ritualfilm</code>).</li>
   </ul>
-  <!-- TODO: what firmware was your 6D on before? -->
+  <p>Mine was still on 1.1.6, the version Magic Lantern needs, so updating was the first step. Download 1.1.9 from Canon's 6D support page, copy the <code>.FIR</code> file to a freshly formatted card, and run it from <em>MENU → Firmware Ver.</em> with a full battery. If you ever want Magic Lantern back, you'd have to go back down to 1.1.6.</p>
 
   <h3>Make the card</h3>
   <ol>
@@ -82,10 +81,10 @@ published: false
   <ul>
     <li>Set image quality to RAW (RAW + JPEG works too) and turn off Image review, so the film picture shows sooner.</li>
     <li>On first start the film screen opens by itself: turn the dial to choose a film and press SET to load it. After that, INFO opens the film screen from anywhere.</li>
-    <li>Each photo shows its film picture after about 8 seconds, then saves a JPEG in the <code>RITUAL</code> folder, one folder per roll. The Size row picks the JPEG size: Share (2040 px wide, quickest), Full (2736 px) or Print (full sensor, several minutes per photo).</li>
+    <li>Developed JPEGs save in the <code>RITUAL</code> folder, one folder per 36-frame roll. The Size row picks the JPEG size: Share (2040 px wide, quickest), Full (2736 px) or Print (full sensor, several minutes per photo).</li>
     <li>Leave the camera on while photos develop. Canon's playback and menus pause the developing.</li>
   </ul>
-  <!-- TODO: how does it feel to shoot? Speed, battery life, favourite stock. -->
+  <p>It takes a bit of getting used to. Like real film, you commit to one stock for the whole roll: you can't see the results or switch to another look until you've finished it. After years of instant previews that felt strange at first, but it does make you slow down and think about each frame.</p>
 
   <h3>Turning it off</h3>
   <p>To remove The Ritual for good, format a card in the camera and copy only <code>RITUNSET.FIR</code> from the download's <em>Turn Ritual off</em> folder onto it. Run it from <em>MENU → Firmware Ver. → Update</em>, press SET and keep the camera on until it says The Ritual is off. Then switch off and on.</p>
@@ -95,8 +94,7 @@ published: false
 
   <h2>Is it worth it?</h2>
   <p>Totally. Both cameras had been sitting in a drawer. They still worked fine, but next to a phone they felt slow and plain, and it was hard to find a reason to pick them up. A few installs later they're exciting to use again.</p>
-  <p>On the NEX-6, Recipe Lab brings the film simulations I love on my Fuji X100VI to a camera that never had them. I pick a recipe, shoot, and the JPEGs come out of the camera already looking finished. On the 6D, The Ritual makes shooting feel like loading a roll: choose a film stock, take the shot, and about eight seconds later see it developed on that film. The full-frame sensor was always good. Now it has something new to say.</p>
+  <p>On the NEX-6, Recipe Lab brings the film simulations I love on my Fuji X100VI to a camera that never had them. I pick a recipe, shoot, and the JPEGs come out of the camera already looking finished. On the 6D, The Ritual makes shooting feel like loading a roll: choose a film stock, shoot the roll, and only then see how it came out. The full-frame sensor was always good. Now it has something new to say.</p>
   <p>The 6D also does something the X100VI can't. The Fuji has one fixed 23 mm f/2 lens, a 35 mm equivalent on an APS-C sensor. It's a brilliant everyday camera, but that's the only view it has. The 6D takes all my old Canon EF primes, on a full-frame sensor. My favourite is the Sigma 35mm f/1.4 DG. On the 6D it frames exactly like the X100VI, but at f/1.4 on full frame it has a much shallower depth of field: the Fuji's f/2 on APS-C behaves more like f/3 on full frame, so the Sigma is about two stops shallower. Same view, far more background blur. Those lenses were gathering dust with the body. Now they're back in the bag, with film looks on top.</p>
   <p>It's also a nice way to push back against the upgrade cycle. Sony and Canon stopped adding features to these bodies years ago, and Sony has closed the app store the NEX-6 depended on. Community developers picked up where the manufacturers left off, and that's what turned two out-of-date cameras into ones I want to carry. If you have an old camera in a drawer, it's worth checking whether someone has written something for it before you replace it.</p>
-  <!-- TODO (optional): add a favourite recipe or film stock, and any glitches or battery drain you noticed. -->
   <p>One caution: all of this is reverse-engineered or third-party software that Sony and Canon don't support. Each project says plainly that you install it at your own risk.</p>
