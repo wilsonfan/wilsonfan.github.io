@@ -619,7 +619,8 @@ main {
 .note-body { position: relative; }
 
 .recipe-body h2,
-.note-body h2 { scroll-margin-top: 1.5rem; }
+.note-body h2,
+.note-body h3 { scroll-margin-top: 1.5rem; }
 
 .toc-rail { display: none; }
 
@@ -657,6 +658,8 @@ nav.toc ol {
 }
 
 nav.toc li { margin: 0; }
+
+.toc .toc-sub a { padding-left: 1.5rem; font-size: 0.8rem; }
 
 .toc a {
   display: block;
@@ -701,11 +704,24 @@ nav.toc li { margin: 0; }
 }
 
 .note-body h2 {
-  font-size: 1.15rem;
-  margin: 2rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 2.75rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
-.note-body h2:first-child { margin-top: 0; }
+.note-body h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Sub-sections sit visibly below the h2s; browsers' default h3 is nearly h2-sized. */
+.note-body h3 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.6rem;
+}
+
+.note-body h2 + p + h3,
+.note-body h2 + h3 { margin-top: 1.25rem; }
 
 .note-body p { line-height: 1.6; }
 

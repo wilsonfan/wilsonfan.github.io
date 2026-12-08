@@ -1,11 +1,11 @@
 // "On this page" list pinned in the right margin of long recipes and notes.
-// Built from the article's <h2>s, so new pages get it with no extra markup.
+// Built from the article's <h2>s and <h3>s (indented), so new pages get it with no extra markup.
 // CSS shows it only on wide screens; the rail spans the article body, so the
 // sticky list stops at the end of the article instead of covering what follows.
 (function () {
   var body = document.querySelector(".recipe-body, .note-body");
   if (!body) return;
-  var heads = body.querySelectorAll("h2");
+  var heads = body.querySelectorAll("h2, h3");
   if (heads.length < 4) return;
 
   var used = {};
@@ -30,6 +30,7 @@
     a.href = "#" + h.id;
     a.textContent = h.textContent;
     var li = document.createElement("li");
+    if (h.tagName === "H3") li.className = "toc-sub";
     li.appendChild(a);
     list.appendChild(li);
     links.push(a);
