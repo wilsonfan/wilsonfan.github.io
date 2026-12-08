@@ -194,6 +194,10 @@ Anything that needs to invert between themes (the homepage hero line drawing) sh
 - Internal links: add `related: [slug, other-slug]` (file names without `.html`, notes and recipes can mix) to show a "Related" list at the bottom of a note or recipe (`_includes/related.html`, title + `hub_blurb`). Make it two-way: add the reverse link on the other page too. A misspelt slug is silently skipped, so check the built page. Also link inline where the text already names another page, using `{{ '/<slug>.html' | relative_url }}` in the body (front matter isn't rendered by Liquid, so use a plain `/<slug>.html` there, e.g. in `meta`).
 - Check after a change: `grep -o 'rel="canonical"[^>]*' _site/<page>.html` and `grep -A1 '<loc>' _site/sitemap.xml`.
 
+## security.txt
+
+`.well-known/security.txt` (RFC 9116) points reporters at GitHub private vulnerability reporting and `SECURITY.md`. `_config.yml` has `include: [.well-known]` because Jekyll skips dot-folders otherwise. The `Expires` field must stay under a year out: bump it every December.
+
 ## Analytics
 
 Cloudflare Web Analytics beacon is baked into `_layouts/default.html`, right before `</body>`, so every page gets it automatically. Cookie-free, no consent banner needed. Doesn't require the domain's DNS to be on Cloudflare.

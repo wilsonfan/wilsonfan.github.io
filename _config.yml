@@ -45,6 +45,9 @@ defaults:
       layout: note
       nav: notes
 
+include:
+  - .well-known  # Jekyll skips dot-folders by default
+
 exclude:
   - README.md
   - SECURITY.md
