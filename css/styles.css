@@ -920,3 +920,25 @@ nav.toc li { margin: 0; }
 }
 
 .latest > h2 { margin-bottom: 1.5rem; }
+
+/* Print: recipe on paper. Light ink-saving colours whatever the theme, chrome and art hidden. */
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff;
+    --text: #000;
+    --text-muted: #444;
+    --border: #ccc;
+    --accent: #000;
+    --code-bg: #fff;
+    --art-bg: #fff;
+  }
+  .nav, .skip-link, .site-footer, .back-link, .related, .toc-rail, .toc,
+  .unit-toggle, .recipe-art, .latest-more { display: none !important; }
+  .recipe-intro { display: block; }
+  body { background: #fff; } /* drops the paper-noise texture too */
+  main { max-width: none; padding: 0; }
+  .stack-section, .page-section { padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  li, pre, table, .recipe-note { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

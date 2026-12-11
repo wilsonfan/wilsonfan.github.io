@@ -20,7 +20,7 @@ description: "Wilson Fan's notes on software he built and broke, and recipes he 
   <div class="item-list">
     {% assign latest = site.notes | concat: site.recipes | sort: "date" | reverse %}
     {% for item in latest limit: 3 %}
-    {% include item-row.html item=item date=true %}
+    {% include item-row.html item=item %}
     {% endfor %}
   </div>
   <p class="latest-more"><a href="{{ '/notes.html' | relative_url }}">All notes &rarr;</a> <a href="{{ '/recipes.html' | relative_url }}">All recipes &rarr;</a></p>

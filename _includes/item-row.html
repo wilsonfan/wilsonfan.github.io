@@ -1,6 +1,6 @@
 {%- comment -%}
-One row of an .item-list. Params: item (a note or recipe), date (true to show
-the publish date above the title).
+One row of an .item-list. Param: item (a note or recipe). The tag line shows the
+publish date, then read time (notes) or cook time and yield (recipes), then any tag.
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign slug = item.url | remove: '/' | remove: '.html' -%}
@@ -11,8 +11,17 @@ the publish date above the title).
     {% endif %}
   </div>
   <div>
-    {% if include.date %}<span class="card-tag"><time datetime="{{ item.date | date: "%Y-%m-%d" }}">{{ item.date | date: "%B %-d, %Y" }}</time>{% if item.tag %} &middot; {{ item.tag }}{% endif %}</span>
-    {% elsif item.tag %}<span class="card-tag">{{ item.tag }}</span>{% endif %}
+    <span class="card-tag"><time datetime="{{ item.date | date: "%Y-%m-%d" }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+    {%- if item.collection == "notes" -%}
+      {%- assign minutes = item.content | strip_html | number_of_words | plus: 199 | divided_by: 200 %} &middot; {{ minutes }} min read
+    {%- endif -%}
+    {%- if item.cook_time -%}
+      {%- comment -%} ISO 8601 PT16H40M -> "16 h 40 min"; front matter only uses H and M. {%- endcomment -%}
+      {%- assign cook = item.cook_time | remove: "PT" | replace: "H", " h " | replace: "M", " min" | strip %} &middot; Cook {{ cook }}
+    {%- endif -%}
+    {%- if item.recipe_yield %} &middot; {{ item.recipe_yield }}{% endif -%}
+    {%- if item.tag %} &middot; {{ item.tag }}{% endif -%}
+    </span>
     <h2>{{ item.title }}</h2>
     <p>{{ item.hub_blurb }}</p>
   </div>
