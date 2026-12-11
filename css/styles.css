@@ -899,3 +899,24 @@ nav.toc li { margin: 0; }
   .nav { padding: 1rem; }
   main { padding: 0 1rem; }
 }
+
+.latest-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.latest-more a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.latest-more a:hover,
+.latest-more a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.latest > h2 { margin-bottom: 1.5rem; }

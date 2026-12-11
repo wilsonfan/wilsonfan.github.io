@@ -14,3 +14,14 @@ description: "Wilson Fan's notes on software he built and broke, and recipes he 
   <p>Technical notes from building software, and recipes that actually get repeated at home.</p>
   <p class="hero-cta"><a href="{{ '/johnny-lees-hainan-chicken-rice.html' | relative_url }}">Start with the Hainan chicken rice recipe &rarr;</a></p>
 </section>
+
+<section class="stack-section latest" aria-labelledby="latest-heading">
+  <h2 id="latest-heading">Latest</h2>
+  <div class="item-list">
+    {% assign latest = site.notes | concat: site.recipes | sort: "date" | reverse %}
+    {% for item in latest limit: 3 %}
+    {% include item-row.html item=item date=true %}
+    {% endfor %}
+  </div>
+  <p class="latest-more"><a href="{{ '/notes.html' | relative_url }}">All notes &rarr;</a> <a href="{{ '/recipes.html' | relative_url }}">All recipes &rarr;</a></p>
+</section>

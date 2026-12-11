@@ -19,6 +19,7 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/images/at-sign.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/fonts/fraunces-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/fonts/fraunces-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -32,6 +33,7 @@
     <nav>
       <a href="{{ '/notes.html' | relative_url }}"{% if page.nav == "notes" %} aria-current="page"{% endif %}>Notes</a>
       <a href="{{ '/recipes.html' | relative_url }}"{% if page.nav == "recipes" %} aria-current="page"{% endif %}>Recipes</a>
+      <a href="{{ '/about.html' | relative_url }}"{% if page.nav == "about" %} aria-current="page"{% endif %}>About</a>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
         <svg viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3A9 9 0 0 1 12 21Z" fill="currentColor"/></svg>
       </button>
@@ -43,7 +45,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Wilson Fan &middot; <a href="#" data-email>Email</a></p>
+    <p>&copy; 2026 Wilson Fan &middot; <a href="{{ '/about.html' | relative_url }}">About</a> &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="#" data-email>Email</a></p>
   </footer>
 
   <script src="{{ '/js/email.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

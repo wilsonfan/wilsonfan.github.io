@@ -1,0 +1,19 @@
+{%- comment -%}
+One row of an .item-list. Params: item (a note or recipe), date (true to show
+the publish date above the title).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign slug = item.url | remove: '/' | remove: '.html' -%}
+<a class="item-list-row" href="{{ item.url | relative_url }}">
+  <div class="item-list-thumb">
+    {% if item.collection == "recipes" or item.thumb_alt %}
+    {% include art.html slug=slug alt="" %}
+    {% endif %}
+  </div>
+  <div>
+    {% if include.date %}<span class="card-tag"><time datetime="{{ item.date | date: "%Y-%m-%d" }}">{{ item.date | date: "%B %-d, %Y" }}</time>{% if item.tag %} &middot; {{ item.tag }}{% endif %}</span>
+    {% elsif item.tag %}<span class="card-tag">{{ item.tag }}</span>{% endif %}
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.hub_blurb }}</p>
+  </div>
+</a>

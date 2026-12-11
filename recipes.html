@@ -11,17 +11,7 @@ permalink: /recipes.html
   <div class="item-list">
     {% assign items = site.recipes | sort: "order" %}
     {% for item in items %}
-    {% assign slug = item.url | remove: '/' | remove: '.html' %}
-    <a class="item-list-row" href="{{ item.url | relative_url }}">
-      <div class="item-list-thumb">
-        {% include art.html slug=slug alt="" %}
-      </div>
-      <div>
-        {% if item.tag %}<span class="card-tag">{{ item.tag }}</span>{% endif %}
-        <h2>{{ item.title }}</h2>
-        <p>{{ item.hub_blurb }}</p>
-      </div>
-    </a>
+    {% include item-row.html item=item %}
     {% endfor %}
   </div>
 </section>
