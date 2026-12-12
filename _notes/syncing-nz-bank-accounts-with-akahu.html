@@ -7,7 +7,7 @@ thumb_alt: "Ink-and-wash illustration of a bank building with arrows syncing to 
 hub_blurb: "Create an Akahu developer account, generate keys, connect ASB (or another NZ bank), and sync transactions without duplicates."
 intro: "NZ banks don't give you a simple personal API. Akahu does the bank connection for you and exposes one consistent REST API across accounts. I used it to feed ASB transactions into a budgeting app, and this is the setup plus the parts that tripped me up. Everything below is a placeholder: never paste real keys, account numbers or balances into a script, a repo or a chat."
 date: 2026-11-27
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-13
 image: /images/social/syncing-nz-bank-accounts-with-akahu.jpg
 related: [migrating-away-from-authy, auditing-unifi-with-ai]
 ---
@@ -19,18 +19,22 @@ related: [migrating-away-from-authy, auditing-unifi-with-ai]
   </ul>
 
   <h2>Why not just use PocketSmith's built-in bank feed?</h2>
-  <p>PocketSmith can connect to NZ banks itself (its NZ feed is also run through Akahu). I chose not to use it, for these reasons:</p>
-  <ul>
-    <li><strong>Bank login details.</strong> When I tried connecting ASB through PocketSmith's feed, it asked for my full internet banking username and password. Whoever holds those can do anything you can do in internet banking: there is no read-only version of a password, and no control over what it is used for.</li>
-    <li><strong>Your bank's terms.</strong> Most banks' terms tell you never to share your login details with anyone, and you may carry the loss if they are misused. Check your bank's terms and conditions before entering them anywhere but the bank's own sign-in.</li>
-  </ul>
-  <p>The method in this note uses API keys instead, which gives you more control over what is shared:</p>
-  <ul>
-    <li><strong>Read-only access to the bank data.</strong> The script only reads from Akahu (accounts and transactions). It never needs your bank login.</li>
-    <li><strong>You choose what is shared.</strong> Only the accounts you share in the bank consent, allow in the Akahu app, and map in the script are ever sent.</li>
-    <li><strong>PocketSmith never touches your bank.</strong> It only receives the transactions your script sends, through a PocketSmith API key.</li>
-    <li><strong>Easy to revoke.</strong> Regenerate or delete a token and access stops immediately, without changing your bank password.</li>
-  </ul>
+  <p>PocketSmith can connect to NZ banks itself (its NZ feed is also run through Akahu). I chose not to use it. The method in this note uses API keys instead, which gives you more control over what is shared:</p>
+  <div class="table-wrap" tabindex="0">
+    <table class="ref-table">
+      <thead>
+        <tr><th>Concern</th><th>PocketSmith bank feed</th><th>This note's method (API keys)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>What you hand over</td><td>When I tried connecting ASB, it asked for my full internet banking username and password.</td><td>Akahu tokens and a PocketSmith API key. The script never needs your bank login.</td></tr>
+        <tr><td>Access level</td><td>Whoever holds the password can do anything you can do in internet banking. There is no read-only version of a password.</td><td>Read-only. The script only reads accounts and transactions from Akahu.</td></tr>
+        <tr><td>What is shared</td><td>No control over what the login is used for.</td><td>Only the accounts you share in the bank consent, allow in the Akahu app, and map in the script.</td></tr>
+        <tr><td>PocketSmith's reach</td><td>Signs in to your bank with your login.</td><td>Never touches your bank. It only receives the transactions your script sends.</td></tr>
+        <tr><td>Revoking access</td><td>Change your bank password.</td><td>Regenerate or delete a token. Access stops immediately, and your bank password stays the same.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Most banks' terms tell you never to share your login details with anyone, and you may carry the loss if they are misused. Check your bank's terms and conditions before entering them anywhere but the bank's own sign-in.</p>
   <p class="recipe-note">Whichever route you take, look at the screen before typing anything: your bank password belongs only on your bank's own sign-in page. If an app asks for your username and password directly, treat that as full access to your account.</p>
 
   <h2>How the pieces fit together</h2>

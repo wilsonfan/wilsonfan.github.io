@@ -5,7 +5,7 @@ lede: "Writing a Bambu Lab filament spool's RFID data onto a fresh ISO14443A Gen
 order: 4
 thumb_alt: "Ink-and-wash illustration of a handheld RFID reader scanning a coin-shaped tag"
 hub_blurb: "Writing a spool's RFID data onto a fresh ISO14443A Gen2 tag with a Proxmark3, so a refilled spool reads as genuine."
-intro: "Every Bambu Lab spool has a Mifare 13.56 MHz tag glued to it, and the AMS reads it to identify material, color, and remaining length. Clone that tag onto a new card and glue it to a refilled spool (or a compatible third-party one) and the AMS treats it exactly like genuine Bambu filament."
+intro: "Every Bambu Lab spool has a Mifare 13.56 MHz tag glued to it, and the AMS reads it to identify material, colour, and remaining length. Clone that tag onto a new card and glue it to a refilled spool (or a compatible third-party one) and the AMS treats it exactly like genuine Bambu filament."
 date: 2026-08-30
 last_modified_at: 2026-12-02
 image: /images/social/bambu-lab-nfc-cloning.jpg
@@ -14,8 +14,8 @@ related: [custom-firmware-snapmaker-u1]
   <h2>Background</h2>
   <p>Two community projects make this possible:</p>
   <ul>
-    <li>The <a href="https://github.com/Bambu-Research-Group/RFID-Tag-Guide" target="_blank" rel="noopener">RFID Tag Guide<span class="visually-hidden"> (opens in new tab)</span></a> covers how the tags work: each tag carries several encrypted data blocks (material, color, manufacturing date) plus a 2048-bit RSA signature that authenticates all of it. Change one byte anywhere and the signature fails, so a clone has to be an exact copy, block for block. The keys used to be extracted by sniffing a real tag, but they can now be derived straight from the tag's UID with a key-derivation function (<code>deriveKeys.py</code>), or pulled via a 2024 backdoor (<code>script run fm11rf08s_recovery</code>) if your Proxmark3 firmware supports it.</li>
-    <li>The <a href="https://github.com/queengooborg/Bambu-Lab-RFID-Library" target="_blank" rel="noopener">Bambu Lab RFID Library<span class="visually-hidden"> (opens in new tab)</span></a> is a crowd-sourced collection of already-dumped tags, organized by material &rarr; color &rarr; UID. If someone's already scanned the same batch of filament you have, you can skip reading your own tag entirely and just grab their dump and key.</li>
+    <li>The <a href="https://github.com/Bambu-Research-Group/RFID-Tag-Guide" target="_blank" rel="noopener">RFID Tag Guide<span class="visually-hidden"> (opens in new tab)</span></a> covers how the tags work: each tag carries several encrypted data blocks (material, colour, manufacturing date) plus a 2048-bit RSA signature that authenticates all of it. Change one byte anywhere and the signature fails, so a clone has to be an exact copy, block for block. The keys used to be extracted by sniffing a real tag, but they can now be derived straight from the tag's UID with a key-derivation function (<code>deriveKeys.py</code>), or pulled via a 2024 backdoor (<code>script run fm11rf08s_recovery</code>) if your Proxmark3 firmware supports it.</li>
+    <li>The <a href="https://github.com/queengooborg/Bambu-Lab-RFID-Library" target="_blank" rel="noopener">Bambu Lab RFID Library<span class="visually-hidden"> (opens in new tab)</span></a> is a crowd-sourced collection of already-dumped tags, organised by material &rarr; colour &rarr; UID. If someone's already scanned the same batch of filament you have, you can skip reading your own tag entirely and just grab their dump and key.</li>
   </ul>
 
   <h2>What you need</h2>
