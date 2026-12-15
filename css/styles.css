@@ -233,9 +233,12 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
   gap: 1.75rem;
   padding: 1.5rem 0 2.5rem;
+  /* Fill the first screen (minus the ~5rem nav) so Latest sits below the fold, not under the hero art. */
+  min-height: calc(100svh - 5rem);
 }
 
 .hero h1 {
