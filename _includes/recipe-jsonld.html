@@ -42,6 +42,7 @@ entity a recipe starts using to the replace chain below.
   {%- for s in sections offset: 1 -%}
     {%- assign name = s | split: "</h2>" | first | strip_html | strip -%}
     {%- assign body = s | split: "</h2>" | last | split: "<p class=\"recipe-note\"" | first | split: "</div>" | first -%}
+    {%- if body contains "step-parts" -%}{%- assign body = body | split: "</ul>" | last -%}{%- endif -%}
     {%- assign steps = "" | split: "" -%}
     {%- if body contains "<li>" -%}
       {%- assign parts = body | split: "<li>" -%}

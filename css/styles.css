@@ -612,6 +612,43 @@ main {
 
 .recipe-body li { margin-bottom: 0.4rem; }
 
+/* The ingredients one block of steps uses, repeated above its <ol> */
+.recipe-body .step-parts {
+  list-style: none;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  columns: 15rem 2;
+  column-gap: 1.5rem;
+}
+
+.step-parts::before {
+  content: "You need";
+  display: block;
+  column-span: all;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.recipe-body .step-parts li {
+  margin-bottom: 0.25rem;
+  break-inside: avoid;
+}
+
+/* data-step="B" shows (B): the lettered step below that uses the ingredient */
+.step-parts li[data-step]::after {
+  content: " (" attr(data-step) ")";
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.step-parts + ol { list-style-type: upper-alpha; }
+
 .recipe-note {
   border-left: 2px solid var(--accent);
   padding: 0.25rem 0 0.25rem 1rem;
