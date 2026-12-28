@@ -1,8 +1,10 @@
 {%- comment -%}
-One row of an .item-list. Param: item (a note or recipe). The tag line shows the
+One row of an .item-list. Params: item (a note or recipe), heading (title tag,
+default h2; h3 when the list sits under its own h2). The tag line shows the
 publish date, then read time (notes) or cook time and yield (recipes), then any tag.
 {%- endcomment -%}
 {%- assign item = include.item -%}
+{%- assign heading = include.heading | default: "h2" -%}
 {%- assign slug = item.url | remove: '/' | remove: '.html' -%}
 <a class="item-list-row" href="{{ item.url | relative_url }}">
   <div class="item-list-thumb">
@@ -22,7 +24,7 @@ publish date, then read time (notes) or cook time and yield (recipes), then any 
     {%- if item.recipe_yield %} &middot; {{ item.recipe_yield }}{% endif -%}
     {%- if item.tag %} &middot; {{ item.tag }}{% endif -%}
     </span>
-    <h2>{{ item.title }}</h2>
+    <{{ heading }}>{{ item.title }}</{{ heading }}>
     <p>{{ item.hub_blurb }}</p>
   </div>
 </a>

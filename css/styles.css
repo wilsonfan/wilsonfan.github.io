@@ -421,6 +421,11 @@ main {
   margin-top: 0.35rem;
 }
 
+.stack-section .item-list-heading {
+  margin: 2rem 0 1.25rem;
+  font-size: 1.35rem;
+}
+
 .item-list {
   display: flex;
   flex-direction: column;
@@ -473,12 +478,14 @@ main {
   letter-spacing: 0.05em;
 }
 
-.item-list-row h2 {
+.item-list-row h2,
+.item-list-row h3 {
   margin: 0 0 0.35rem;
   font-size: 1.1rem;
 }
 
-.item-list-row:hover h2 { color: var(--accent); }
+.item-list-row:hover h2,
+.item-list-row:hover h3 { color: var(--accent); }
 
 .item-list-row p {
   margin: 0;

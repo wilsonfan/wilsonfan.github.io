@@ -35,6 +35,7 @@ title: "<Dish Name>"
 description: "<one-sentence meta description>"
 meta: "<one-line summary shown under the h1: temp/time, or prep/cook/serves>"
 order: 7
+group: "Pork"
 hub_blurb: "<one-sentence hook shown on the recipes.html row>"
 date: 2026-08-30
 last_modified_at: 2026-08-30
@@ -46,7 +47,8 @@ image: /images/social/<dish-name>.jpg
 - `image` is the share preview (see SEO below).
 - Optional, for Google's recipe rich results: `recipe_yield` (`"4 servings"`), `prep_time` / `cook_time` / `total_time` (ISO 8601 durations: `PT15M`, `PT1H`, `PT16H40M`), `recipe_category` (`Main course`, `Sauce`, `Dessert`), `recipe_cuisine`, and `recipe_author` (`"Sylvia Gee"`) when the recipe is someone else's, so the structured data credits them instead of the site author. Only fill in what the recipe actually states; leave a field out rather than guess.
 
-- `order` controls position in the `recipes.html` list &mdash; give it the next integer.
+- `order` controls position within the recipe's group on `recipes.html` &mdash; give it the next integer.
+- `group` is the heading the recipe sits under on `recipes.html`: `Pork`, `Chicken and duck` or `Sauces, sweets and reference`. Spell it exactly; any other text makes a new group. Groups are listed alphabetically.
 - `layout: recipe` and `nav: recipes` are set automatically via `_config.yml` collection defaults; don't repeat them.
 - A working-notes/reference page (see `sous-vide-reference.html` for the pattern) uses `lede` instead of `meta`, and can add `tag: "Reference"` to show a small label on its hub row.
 

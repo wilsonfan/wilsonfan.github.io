@@ -8,10 +8,13 @@ permalink: /recipes.html
 <section class="stack-section page-section">
   <h1>Recipes</h1>
   <p class="section-lede">Dishes worth cooking twice, written down so I stop losing them.</p>
+  {% assign groups = site.recipes | sort: "order" | group_by: "group" | sort: "name" %}
+  {% for group in groups %}
+  <h2 class="item-list-heading">{{ group.name }}</h2>
   <div class="item-list">
-    {% assign items = site.recipes | sort: "order" %}
-    {% for item in items %}
-    {% include item-row.html item=item %}
+    {% for item in group.items %}
+    {% include item-row.html item=item heading="h3" %}
     {% endfor %}
   </div>
+  {% endfor %}
 </section>
